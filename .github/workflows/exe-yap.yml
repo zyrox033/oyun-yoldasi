@@ -1,0 +1,22 @@
+name: EXE Yap
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "Oyun-Yoldasi.ps1"
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ps2exe kur
+        shell: pwsh
+        run: Install-Module ps2exe -Scope CurrentUser -Force
+      - name: EXE olustur
+        shell: pwsh
+        run: Invoke-ps2exe -inputFile Oyun-Yoldasi.ps1 -outputFile Oyun-Yoldasi.exe -noConsole -title "Oyun Yoldasi" -description "Oyun yol tarifi yardimcisi"
+      - name: EXE yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Oyun-Yoldasi-EXE
+          path: Oyun-Yoldasi.exe
